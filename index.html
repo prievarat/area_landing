@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Activities Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Loading Inter and Nunito as requested in brief -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* --- DESIGN BRIEF COLORS --- */
+            --primary-300: #F9C97A;
+            --primary-500: #F4A329;
+            --primary-700: #B45309;
+            --secondary-300: #7EDAD6;
+            --secondary-500: #2BB6B4;
+            --secondary-700: #0F766E;
+            --accent-300: #F49DB8;
+            --accent-500: #E8467B;
+            --accent-700: #A61E4D;
+            --bg: #FFF7F2;
+            --surface: #FFFFFF;
+            --surface-alt: #F5F7FA;
+            --border: #E6E9EF;
+            --text: #1F2937;
+            --text-2: #4B5563;
+            --text-muted: #6B7280;
+            --text-inverse: #FFFFFF;
+            --success: #2F9E44;
+            --warning: #F59F00;
+            --error: #D92D20;
+            --info: #2563EB;
+
+            /* --- SHADOWS & RADIUS --- */
+            --card-shadow: 0 4px 14px rgba(17, 24, 39, 0.08);
+            --card-radius: 16px;
+            --pill-radius: 9999px;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Nunito', 'Inter', sans-serif; /* Using Nunito as primary for that 'friendly/school' vibe */
+        }
+
+        h1, h2, h3 {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        p {
+             color: var(--text-2);
+        }
+
+        /* --- COMPONENTS based on brief --- */
+        .brief-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
+            transition: all 180ms ease;
+        }
+
+        .brief-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(17, 24, 39, 0.06); /* Slightly elevated hover state */
+        }
+
+        /* Ghost button style from brief: bg=transparent, text=--primary-700, border=--primary-300 */
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            color: var(--primary-700);
+            border: 2px solid var(--primary-300);
+            border-radius: var(--pill-radius);
+            padding: 8px 20px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 180ms ease;
+        }
+
+        .btn-ghost:hover {
+            background-color: rgba(249, 201, 122, 0.24); /* --primary-300 at ~24% opacity */
+        }
+        
+        /* Utility specifically for this theme's colored icon backgrounds */
+        .icon-bg-primary { background-color: rgba(249, 201, 122, 0.2); color: var(--primary-700); }
+        .icon-bg-secondary { background-color: rgba(126, 218, 214, 0.2); color: var(--secondary-700); }
+        .icon-bg-accent { background-color: rgba(244, 157, 184, 0.2); color: var(--accent-700); }
+
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="pt-16 pb-12 px-6 text-center">
+        <div class="max-w-3xl mx-auto">
+            <!-- Using Primary-700 for the main title for warmth and contrast -->
+            <h1 class="text-4xl md:text-5xl mb-4" style="color: var(--primary-700);">
+                Interactive Learning Hub
+            </h1>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed" style="color: var(--text-2);">
+                Explore our collection of mini-games and tools designed to make learning engaging and fun.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow container mx-auto px-6 pb-16 max-w-6xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Activity 1: Topic Writer (Primary Theme) -->
+            <a href="https://prievarat.github.io/topic_writer_area/" target="_blank" rel="noopener noreferrer" class="group">
+                <div class="brief-card h-full p-8 flex flex-col">
+                    <div class="mb-6 p-4 rounded-2xl w-16 h-16 flex items-center justify-center icon-bg-primary transition-transform duration-300 group-hover:scale-110">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </div>
+                    <h2 class="text-2xl mb-3">Topic Writer</h2>
+                    <p class="mb-8 flex-grow leading-relaxed">
+                        Master the art of writing about your area with our guided topic creation tool.
+                    </p>
+                    <div>
+                        <span class="btn-ghost group-hover:bg-[rgba(249,201,122,0.24)]">
+                            Start Writing
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Activity 2: Housing Fun Facts (Secondary Theme) -->
+            <a href="https://prievarat.github.io/housing_funfacts/" target="_blank" rel="noopener noreferrer" class="group">
+                <div class="brief-card h-full p-8 flex flex-col">
+                    <div class="mb-6 p-4 rounded-2xl w-16 h-16 flex items-center justify-center icon-bg-secondary transition-transform duration-300 group-hover:scale-110">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><circle cx="12" cy="12" r="10"/></svg>
+                    </div>
+                    <h2 class="text-2xl mb-3">Housing Fun Facts</h2>
+                    <p class="mb-8 flex-grow leading-relaxed">
+                        Discover mind-blowing housing trivia from cultures all around the globe.
+                    </p>
+                    <div>
+                         <span class="btn-ghost" style="color: var(--secondary-700); border-color: var(--secondary-300);">
+                            Learn More
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Activity 3: House Hunter (Accent Theme) -->
+            <a href="https://prievarat.github.io/house_hunter/" target="_blank" rel="noopener noreferrer" class="group">
+                <div class="brief-card h-full p-8 flex flex-col">
+                    <div class="mb-6 p-4 rounded-2xl w-16 h-16 flex items-center justify-center icon-bg-accent transition-transform duration-300 group-hover:scale-110">
+                       <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/><circle cx="18" cy="18" r="5" style="fill:transparent;stroke-width:2px;"/><path d="m21 21-1.5-1.5" style="stroke-width:2px;"/></svg>
+                    </div>
+                    <h2 class="text-2xl mb-3">House Hunter</h2>
+                    <p class="mb-8 flex-grow leading-relaxed">
+                        Take the reins as a real estate agent and hunt down the perfect properties.
+                    </p>
+                    <div>
+                         <span class="btn-ghost" style="color: var(--accent-700); border-color: var(--accent-300);">
+                            Start Hunting
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Activity 4: Mini Topics (Primary Theme recurring) -->
+            <a href="https://prievarat.github.io/area_minitopics/" target="_blank" rel="noopener noreferrer" class="group lg:col-start-1 lg:justify-self-end">
+                <div class="brief-card h-full w-full lg:max-w-md p-8 flex flex-col">
+                    <div class="mb-6 p-4 rounded-2xl w-16 h-16 flex items-center justify-center icon-bg-primary transition-transform duration-300 group-hover:scale-110">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <h2 class="text-2xl mb-3">Mini Topics</h2>
+                    <p class="mb-8 flex-grow leading-relaxed">
+                        Spark engaging conversations with bite-sized topics about your local area.
+                    </p>
+                    <div>
+                         <span class="btn-ghost group-hover:bg-[rgba(249,201,122,0.24)]">
+                            Explore Topics
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Activity 5: Home Designer (Secondary Theme recurring) -->
+            <a href="https://prievarat.github.io/home_designer/" target="_blank" rel="noopener noreferrer" class="group lg:col-start-2 lg:col-span-2 lg:justify-self-start">
+                 <div class="brief-card h-full w-full lg:max-w-md p-8 flex flex-col">
+                    <div class="mb-6 p-4 rounded-2xl w-16 h-16 flex items-center justify-center icon-bg-secondary transition-transform duration-300 group-hover:scale-110">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                    </div>
+                    <h2 class="text-2xl mb-3">Home Designer</h2>
+                    <p class="mb-8 flex-grow leading-relaxed">
+                        Unleash your inner interior designer and craft your dream living space.
+                    </p>
+                    <div>
+                         <span class="btn-ghost" style="color: var(--secondary-700); border-color: var(--secondary-300);">
+                            Start Designing
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-sm" style="color: var(--text-muted);">
+        <p> Mr Susu - 2025 :) </p>
+    </footer>
+
+</body>
+</html>
