@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ingatlan Fordító Játék (Real Estate Translation Game)</title>
+    <title>Class Activities Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Loading Inter and Nunito as requested in brief -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     
     <style>
-        /* 1.1: Font Import (from Tipográfia) */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@400;600&display=swap');
-
-        /* 1.2: CSS Variables (from Színek & Kérés) - Copied from House Hunter */
         :root {
+            /* --- DESIGN BRIEF COLORS --- */
             --primary-300: #F9C97A;
             --primary-500: #F4A329;
             --primary-700: #B45309;
@@ -32,1152 +32,185 @@
             --warning: #F59F00;
             --error: #D92D20;
             --info: #2563EB;
-            
-            /* Spacing & Radius (from brief) */
-            --spacing-sm: 8px;
-            --spacing-md: 16px;
-            --spacing-lg: 24px;
-            --radius-card: 16px;
-            --radius-pill: 9999px;
-            
-            /* Shadow (from brief) */
-            --shadow-card: 0 4px 14px rgba(17, 24, 39, 0.08);
-            
-            /* Typography (from brief) */
-            --font-main: "Inter", "Nunito", system-ui, sans-serif;
-            --text-body: 16px;
-            --text-h1: 32px;
-            --text-h2: 24px;
-            --text-h3: 20px;
-        }
 
-        /* 1.3: Base & Layout Styles - Copied from House Hunter */
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+            /* --- SHADOWS & RADIUS --- */
+            --card-shadow: 0 4px 14px rgba(17, 24, 39, 0.08);
+            --card-radius: 16px;
+            --pill-radius: 9999px;
         }
 
         body {
-            font-family: var(--font-main);
-            background-color: var(--bg); /* */
-            color: var(--text); /* */
-            font-size: var(--text-body);
-            line-height: 1.6;
-            padding: var(--spacing-lg);
-            -webkit-font-smoothing: antialiased;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Nunito', 'Inter', sans-serif; /* Using Nunito as primary for that 'friendly/school' vibe */
         }
 
         h1, h2, h3 {
-            font-weight: 600;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
             color: var(--text);
-            line-height: 1.2;
-            margin-bottom: var(--spacing-md);
         }
-        h1 { font-size: var(--text-h1); } /* */
-        h2 { font-size: var(--text-h2); } /* */
-        h3 { font-size: var(--text-h3); }
 
         p {
-            color: var(--text-2);
-            margin-bottom: var(--spacing-md);
+             color: var(--text-2);
         }
 
-        /* 1.4: Component Styles - Copied from House Hunter */
-        .card {
-            background: var(--surface);
+        /* --- COMPONENTS based on brief --- */
+        .brief-card {
+            background-color: var(--surface);
             border: 1px solid var(--border);
-            border-radius: var(--radius-card);
-            box-shadow: var(--shadow-card);
-            padding: var(--spacing-md);
-            transition: all 180ms ease; /* */
-        }
-        
-        .btn {
-            display: inline-block;
-            padding: var(--spacing-sm) var(--spacing-md);
-            border: 1px solid transparent;
-            border-radius: var(--radius-pill);
-            font-weight: 600;
-            font-size: 14px;
-            cursor: pointer;
-            text-decoration: none;
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
             transition: all 180ms ease;
-            margin: 4px; /* Added margin for wrapped buttons */
         }
 
-        .btn-primary {
-            background-color: var(--primary-700); /* */
-            color: var(--text-inverse); /* */
-        }
-        .btn-primary:hover {
-            filter: brightness(95%);
+        .brief-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(17, 24, 39, 0.06); /* Slightly elevated hover state */
         }
 
-        .btn-secondary {
+        /* Ghost button style from brief: bg=transparent, text=--primary-700, border=--primary-300 */
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             background-color: transparent;
             color: var(--primary-700);
-            border-color: var(--primary-300); /* */
-        }
-        .btn-secondary:hover {
-            background-color: rgba(249, 201, 122, 0.24); /* --primary-300/24% */
-        }
-
-        .btn-danger {
-            background-color: var(--error);
-            color: var(--text-inverse);
-        }
-
-        /* 1.5: Game Layout (Adapted for this game) */
-        #game-ui {
-            max-width: 900px; /* */
-            margin: 0 auto;
-        }
-
-        #game-header {
-            display: flex;
-            justify-content: center; /* Centered title */
-            align-items: center;
-            background: var(--surface);
-            padding: var(--spacing-md) var(--spacing-lg);
-            border-radius: var(--radius-card);
-            box-shadow: var(--shadow-card);
-            margin-bottom: var(--spacing-lg);
-        }
-        #game-header #game-title {
-            font-size: var(--text-h3);
-            font-weight: 600;
-            color: var(--primary-700);
-            margin: 0; /* Removed bottom margin */
-        }
-
-        .game-part {
-            padding: var(--spacing-lg);
-            margin-bottom: var(--spacing-lg);
-        }
-        
-        /* NEW Tab Styles */
-        #tab-navigation {
-            display: flex;
-            gap: var(--spacing-sm);
-            margin-bottom: var(--spacing-lg);
-        }
-        .tab-btn {
-            flex-grow: 1;
-            text-align: center;
-            padding: var(--spacing-md) var(--spacing-sm);
-            font-size: 16px;
-            background-color: var(--surface);
-            color: var(--secondary-700);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-card);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-        }
-        .tab-btn.active {
-            background-color: var(--secondary-500);
-            color: var(--text-inverse);
-            font-weight: 600;
-            border-color: var(--secondary-700);
-            box-shadow: var(--shadow-card);
-        }
-        .tab-btn:not(.active):hover {
-             background-color: var(--surface-alt);
-        }
-
-
-        .game-part h2 {
-            border-bottom: 2px solid var(--primary-300);
-            padding-bottom: var(--spacing-sm);
-        }
-
-        .action-area {
-            text-align: right;
-            border-top: 1px solid var(--border);
-            padding-top: var(--spacing-md);
-            margin-top: var(--spacing-lg);
-        }
-
-        /* 1.6: Utility - Copied from House Hunter */
-        .hidden {
-            display: none !important;
-        }
-
-        /* 2.0: Custom Game Styles */
-        
-        /* Part 0: Flashcards */
-        #flashcard-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: var(--spacing-md);
-        }
-        
-        /* 3D Card styles */
-        #flashcard {
-            width: 100%;
-            max-width: 500px;
-            height: 300px;
-            perspective: 1000px;
-            cursor: pointer;
-        }
-        #flashcard-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.6s;
-            transform-style: preserve-3d;
-        }
-        #flashcard.is-flipped #flashcard-inner {
-            transform: rotateY(180deg);
-        }
-        #flashcard-front, #flashcard-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: var(--spacing-lg);
-            border-radius: var(--radius-card);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-card);
-            font-size: var(--text-h2);
-            font-weight: 600;
-        }
-        #flashcard-front {
-            background: var(--surface);
-            color: var(--secondary-700);
-        }
-        #flashcard-back {
-            background: var(--surface-alt);
-            color: var(--primary-700);
-            transform: rotateY(180deg);
-        }
-        
-        #flashcard-controls {
-            display: flex;
-            justify-content: center;
-            gap: var(--spacing-md);
-            width: 100%;
-            max-width: 500px;
-        }
-        #flashcard-controls .btn {
-            flex-grow: 1;
-        }
-
-        
-        /* Part 1 Styles */
-        #part1-hungarian-list {
-            background: var(--surface-alt);
-            padding: var(--spacing-md);
-            border-radius: var(--radius-card);
-            border: 1px dashed var(--border);
-        }
-        
-        #part1-hungarian-list h4 {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--text);
-            margin-bottom: var(--spacing-sm);
-        }
-
-        #part1-hungarian-list ul {
-            list-style-type: none;
-            font-size: 18px;
-            font-family: var(--font-main);
-            color: var(--secondary-700);
-            font-weight: 600;
-        }
-
-        #part1-options {
-            padding: var(--spacing-md) 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--spacing-sm);
-        }
-        
-        .option-btn {
-            background-color: var(--surface);
-            color: var(--secondary-700);
-            border: 1px solid var(--secondary-300);
-        }
-        .option-btn:hover {
-            background-color: var(--surface-alt);
-            border-color: var(--secondary-500);
-        }
-        .option-btn.correct {
-            background-color: var(--success);
-            color: var(--text-inverse);
-            border-color: var(--success);
-        }
-        .option-btn.wrong {
-            background-color: var(--error);
-            color: var(--text-inverse);
-            border-color: var(--error);
-            animation: shake 0.5s;
-        }
-        .option-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        
-        #part1-found-list {
-            list-style-type: none;
-            padding: var(--spacing-md);
-            background: var(--surface-alt);
-            border-radius: var(--radius-card);
-            min-height: 50px;
-        }
-        #part1-found-list li {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--text);
-            padding: var(--spacing-sm);
-            border-bottom: 1px solid var(--border);
-        }
-        #part1-found-list li:last-child {
-            border-bottom: none;
-        }
-        #part1-found-list li .hu-term {
-            color: var(--secondary-700);
-        }
-
-        /* Part 2 Styles */
-        #part2-ad {
-            background: var(--surface-alt);
-            padding: var(--spacing-lg);
-            border-radius: var(--radius-card);
-            line-height: 2.2; /* Increased line height for dropdowns */
-            font-size: 18px;
-        }
-        
-        .term-select {
-            font-family: var(--font-main);
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--primary-700);
             border: 2px solid var(--primary-300);
-            border-radius: var(--radius-pill);
-            padding: var(--spacing-sm);
-            margin: 0 var(--spacing-sm);
-        }
-        .term-select.correct {
-            border-color: var(--success);
-            background-color: rgba(47, 158, 68, 0.1);
-            color: var(--success);
-        }
-        .term-select.wrong {
-            border-color: var(--error);
-            background-color: rgba(217, 45, 32, 0.1);
-            color: var(--error);
-        }
-        
-        #part2-feedback {
-            font-size: 18px;
-            font-weight: 600;
-            padding: var(--spacing-md);
-            border-radius: var(--radius-card);
-            margin-top: var(--spacing-md);
-        }
-        #part2-feedback.success {
-            background-color: rgba(47, 158, 68, 0.1);
-            color: var(--success);
-        }
-        #part2-feedback.fail {
-            background-color: rgba(217, 45, 32, 0.1);
-            color: var(--error);
+            border-radius: var(--pill-radius);
+            padding: 8px 20px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 180ms ease;
         }
 
-        /* Part 3 Styles */
-        #part3-ad {
-            background: var(--surface-alt);
-            padding: var(--spacing-lg);
-            border-radius: var(--radius-card);
-            line-height: 2;
-            font-size: 18px;
-            margin-bottom: var(--spacing-lg);
+        .btn-ghost:hover {
+            background-color: rgba(249, 201, 122, 0.24); /* --primary-300 at ~24% opacity */
         }
         
-        .hu-term-replace {
-            font-weight: 600;
-            color: var(--accent-500);
-            background: var(--accent-300);
-            padding: 2px 6px;
-            border-radius: 6px;
-            cursor: pointer;
-            border: 2px solid var(--accent-300);
-            transition: all 0.2s ease;
-        }
-        .hu-term-replace:hover {
-            border-color: var(--accent-500);
-        }
-        .hu-term-replace.selected {
-            border-color: var(--accent-700);
-            box-shadow: 0 0 0 3px var(--accent-300);
-        }
-        .hu-term-replace.correct {
-            color: var(--success);
-            background: rgba(47, 158, 68, 0.1);
-            border: 2px solid var(--success);
-            cursor: default;
-        }
-
-        #part3-inventory {
-            max-height: 300px;
-            overflow-y: auto;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-card);
-            padding: var(--spacing-md);
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--spacing-sm);
-        }
-        
-        .inventory-btn {
-            background-color: var(--surface-alt);
-            color: var(--primary-700);
-            border: 1px solid var(--primary-300);
-        }
-        .inventory-btn:hover {
-            background-color: var(--primary-300);
-            color: var(--primary-700);
-        }
-        .inventory-btn.selected {
-            background-color: var(--primary-700);
-            color: var(--text-inverse);
-            border-color: var(--primary-700);
-        }
-        .inventory-btn.correct {
-            background-color: var(--success);
-            color: var(--text-inverse);
-            border-color: var(--success);
-            opacity: 0.6;
-        }
-
-        /* Utility */
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            75% { transform: translateX(5px); }
-        }
+        /* Utility specifically for this theme's colored icon backgrounds */
+        .icon-bg-primary { background-color: rgba(249, 201, 122, 0.2); color: var(--primary-700); }
+        .icon-bg-secondary { background-color: rgba(126, 218, 214, 0.2); color: var(--secondary-700); }
+        .icon-bg-accent { background-color: rgba(244, 157, 184, 0.2); color: var(--accent-700); }
 
     </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-    <div id="game-ui">
-        <header id="game-header">
-            <h1 id="game-title">Real Estate Translation Game</h1>
-        </header>
-        
-        <nav id="tab-navigation">
-            <button class="btn tab-btn" data-tab="part0">Flashcards</button>
-            <button class="btn tab-btn" data-tab="part1">Part 1: Match</button>
-            <button class="btn tab-btn" data-tab="part2">Part 2: Fix Ad</button>
-            <button class="btn tab-btn" data-tab="part3">Part 3: Replace</button>
-        </nav>
-        
-        <main id="game-layout">
-            
-            <!-- PART 0: Flashcards -->
-            <section id="part0" class="game-part card">
-                <h2>Flashcards</h2>
-                <p>Click the card to flip it. Use the buttons to change the language or see the next card.</p>
-                
-                <div id="flashcard-container">
-                    <div id="flashcard">
-                        <div id="flashcard-inner">
-                            <div id="flashcard-front">
-                                <!-- JS will populate -->
-                            </div>
-                            <div id="flashcard-back">
-                                <!-- JS will populate -->
-                            </div>
-                        </div>
+    <!-- Header Section -->
+    <header class="pt-16 pb-12 px-6 text-center">
+        <div class="max-w-3xl mx-auto">
+            <!-- Using Primary-700 for the main title for warmth and contrast -->
+            <h1 class="text-4xl md:text-5xl mb-4" style="color: var(--primary-700);">
+                Interactive Learning Hub
+            </h1>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed" style="color: var(--text-2);">
+                Explore our collection of mini-games and tools designed to make learning engaging and fun.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow container mx-auto px-6 pb-16 max-w-6xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Activity 1: Topic Writer (Primary Theme) -->
+            <a href="https://prievarat.github.io/topic_writer_area/" target="_blank" rel="noopener noreferrer" class="group">
+                <div class="brief-card h-full p-8 flex flex-col">
+                    <div class="mb-6 p-4 rounded-2xl w-16 h-16 flex items-center justify-center icon-bg-primary transition-transform duration-300 group-hover:scale-110">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
                     </div>
-                    
-                    <div id="flashcard-controls">
-                        <button id="btn-flashcard-prev" class="btn btn-secondary">&laquo; Prev</button>
-                        <button id="btn-flashcard-toggle" class="btn btn-primary">Show Hun-Eng</button>
-                        <button id="btn-flashcard-next" class="btn btn-secondary">Next &raquo;</button>
+                    <h2 class="text-2xl mb-3">Topic Writer</h2>
+                    <p class="mb-8 flex-grow leading-relaxed">
+                        Master the art of writing about your area with our guided topic creation tool.
+                    </p>
+                    <div>
+                        <span class="btn-ghost group-hover:bg-[rgba(249,201,122,0.24)]">
+                            Start Writing
+                        </span>
                     </div>
                 </div>
-                
-                <!-- No action area needed here -->
-            </section>
-            
-            <!-- PART 1: Find the 5 matching terms -->
-            <section id="part1" class="game-part card hidden">
-                <h2>Part 1: Match the Vocabulary</h2>
-                <p>Below is a list of 5 Hungarian real estate terms. Find the correct English translation for each one from the 10 options provided.</p>
-                
-                <div id="part1-hungarian-list">
-                    <h4>Hungarian Terms:</h4>
-                    <ul id="part1-hungarian-terms">
-                        <!-- JS will populate this -->
-                    </ul>
+            </a>
+
+            <!-- Activity 2: Housing Fun Facts (Secondary Theme) -->
+            <a href="https://prievarat.github.io/housing_funfacts/" target="_blank" rel="noopener noreferrer" class="group">
+                <div class="brief-card h-full p-8 flex flex-col">
+                    <div class="mb-6 p-4 rounded-2xl w-16 h-16 flex items-center justify-center icon-bg-secondary transition-transform duration-300 group-hover:scale-110">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><circle cx="12" cy="12" r="10"/></svg>
+                    </div>
+                    <h2 class="text-2xl mb-3">Housing Fun Facts</h2>
+                    <p class="mb-8 flex-grow leading-relaxed">
+                        Discover mind-blowing housing trivia from cultures all around the globe.
+                    </p>
+                    <div>
+                         <span class="btn-ghost" style="color: var(--secondary-700); border-color: var(--secondary-300);">
+                            Learn More
+                        </span>
+                    </div>
                 </div>
-                
-                <h4 style="margin-top: 16px;">English Options:</h4>
-                <div id="part1-options">
-                    <!-- JS will populate this -->
+            </a>
+
+            <!-- Activity 3: House Hunter (Accent Theme) -->
+            <a href="https://prievarat.github.io/house_hunter/" target="_blank" rel="noopener noreferrer" class="group">
+                <div class="brief-card h-full p-8 flex flex-col">
+                    <div class="mb-6 p-4 rounded-2xl w-16 h-16 flex items-center justify-center icon-bg-accent transition-transform duration-300 group-hover:scale-110">
+                       <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/><circle cx="18" cy="18" r="5" style="fill:transparent;stroke-width:2px;"/><path d="m21 21-1.5-1.5" style="stroke-width:2px;"/></svg>
+                    </div>
+                    <h2 class="text-2xl mb-3">House Hunter</h2>
+                    <p class="mb-8 flex-grow leading-relaxed">
+                        Take the reins as a real estate agent and hunt down the perfect properties.
+                    </p>
+                    <div>
+                         <span class="btn-ghost" style="color: var(--accent-700); border-color: var(--accent-300);">
+                            Start Hunting
+                        </span>
+                    </div>
                 </div>
+            </a>
 
-                <h4>Your Matches:</h4>
-                <ul id="part1-found-list">
-                    <!-- JS will populate matches here -->
-                </ul>
-                
-                <div class="action-area">
-                    <button id="btn-start-over-1" class="btn btn-secondary">Start Over</button>
+            <!-- Activity 4: Mini Topics (Primary Theme recurring) -->
+            <a href="https://prievarat.github.io/area_minitopics/" target="_blank" rel="noopener noreferrer" class="group lg:col-start-1 lg:justify-self-end">
+                <div class="brief-card h-full w-full lg:max-w-md p-8 flex flex-col">
+                    <div class="mb-6 p-4 rounded-2xl w-16 h-16 flex items-center justify-center icon-bg-primary transition-transform duration-300 group-hover:scale-110">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <h2 class="text-2xl mb-3">Mini Topics</h2>
+                    <p class="mb-8 flex-grow leading-relaxed">
+                        Spark engaging conversations with bite-sized topics about your local area.
+                    </p>
+                    <div>
+                         <span class="btn-ghost group-hover:bg-[rgba(249,201,122,0.24)]">
+                            Explore Topics
+                        </span>
+                    </div>
                 </div>
-            </section>
-            
-            <!-- PART 2: Mixed-Language Ad -->
-            <section id="part2" class="game-part card hidden">
-                <h2>Part 2: Fix the Ad</h2>
-                <p>This ad is a mix of English and Hungarian! Choose the correct English translation from the dropdown menu for each Hungarian term.</p>
+            </a>
 
-                <div id="part2-ad">
-                    <!-- JS will populate this -->
+            <!-- Activity 5: Home Designer (Secondary Theme recurring) -->
+            <a href="https://prievarat.github.io/home_designer/" target="_blank" rel="noopener noreferrer" class="group lg:col-start-2 lg:col-span-2 lg:justify-self-start">
+                 <div class="brief-card h-full w-full lg:max-w-md p-8 flex flex-col">
+                    <div class="mb-6 p-4 rounded-2xl w-16 h-16 flex items-center justify-center icon-bg-secondary transition-transform duration-300 group-hover:scale-110">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                    </div>
+                    <h2 class="text-2xl mb-3">Home Designer</h2>
+                    <p class="mb-8 flex-grow leading-relaxed">
+                        Unleash your inner interior designer and craft your dream living space.
+                    </p>
+                    <div>
+                         <span class="btn-ghost" style="color: var(--secondary-700); border-color: var(--secondary-300);">
+                            Start Designing
+                        </span>
+                    </div>
                 </div>
-                
-                <div id="part2-feedback" class="hidden"></div>
+            </a>
 
-                <div class="action-area">
-                    <button id="btn-check-part2" class="btn btn-primary">Check Answers</button>
-                    <button id="btn-start-over-2" class="btn btn-secondary">Start Over</button>
-                </div>
-            </section>
-            
-            <!-- PART 3: Find and Replace -->
-            <section id="part3" class="game-part card hidden">
-                <h2>Part 3: Find and Replace</h2>
-                <p>This ad has several Hungarian terms. Click a Hungarian term in the ad, then click the correct English translation from the inventory below to replace it. This inventory has 20 random terms.</p>
-                
-                <div id="part3-ad">
-                    <!-- JS will populate this -->
-                </div>
-                
-                <h4>English Inventory (20 items):</h4>
-                <div id="part3-inventory">
-                    <!-- JS will populate this -->
-                </div>
-                
-                <div class="action-area">
-                    <button id="btn-start-over-3" class="btn btn-secondary">Start Over</button>
-                </div>
-            </section>
+        </div>
+    </main>
 
-        </main>
-    </div>
+    <!-- Footer -->
+    <footer class="py-8 text-center text-sm" style="color: var(--text-muted);">
+        <p> Mr Susu - 2025 :) </p>
+    </footer>
 
-
-    <script>
-        // --- DATABASE ---
-        // This is the database of terms.
-        const translationDB = [
-            { en: "4-bedroom home", hu: "4 hálószobás otthon" },
-            { en: "quiet suburb", hu: "csendes külváros" },
-            { en: "large, fenced-in garden", hu: "nagy, körbekerített kert" },
-            { en: "newly renovated kitchen", hu: "frissen felújított konyha" },
-            { en: "catchment area", hu: "beiskolázási körzet" },
-            { en: "highly-rated school", hu: "magasan értékelt iskola" },
-            { en: "lakeside", hu: "tóparti" },
-            { en: "country house", hu: "vidéki ház" },
-            { en: "escape the hustle and bustle", hu: "menekülés a nyüzsgésből" },
-            { en: "right on the lake", hu: "közvetlenül a tóparton" },
-            { en: "ideal for fishing", hu: "horgászatra ideális" },
-            { en: "open-plan kitchen", hu: "amerikai konyha" },
-            { en: "fibre-optic internet", hu: "optikai internet" },
-            { en: "ultra-modern", hu: "ultramodern" },
-            { en: "city penthouse", hu: "városi luxuslakás" },
-            { en: "stunning city views", hu: "lenyűgöző városi kilátás" },
-            { en: "massive terrace", hu: "hatalmas terasz" },
-            { en: "full-service building", hu: "teljes körű szolgáltatást nyújtó épület" },
-            { en: "concierge", hu: "portaszolgálat" },
-            { en: "minimalist design", hu: "minimalista dizájn" },
-            { en: "private rooftop terrace", hu: "privát tetőterasz" },
-            { en: "hot tub", hu: "jakuzzi" },
-            { en: "entertainer's dream", hu: "egy társasági ember álma" },
-            { en: "ground-floor", hu: "földszinti" },
-            { en: "garden flat", hu: "kertkapcsolatos lakás" },
-            { en: "step-free", hu: "lépcsőmentes" },
-            { en: "5 minutes walk", hu: "5 perc séta" },
-            { en: "high street", hu: "főutca" },
-            { en: "recently refurbished", hu: "nemrég felújított" },
-            { en: "no work needed", hu: "nem igényel felújítást" },
-            { en: "private patio", hu: "privát belső udvar" },
-            { en: "pets allowed", hu: "kisállat bevihető" },
-            { en: "lift access", hu: "lift" },
-            { en: "internal stairs", hu: "belső lépcső" },
-            { en: "small balcony", hu: "kis erkély" },
-            { en: "furnished studio", hu: "bútorozott garzon" },
-            { en: "near campus", hu: "egyetemhez közeli" },
-            { en: "secure building", hu: "biztonságos épület" },
-            { en: "on a budget", hu: "alacsony költségvetéssel" },
-            { en: "fixer-upper", hu: "felújítandó" },
-            { en: "commuter belt", hu: "agglomeráció" },
-            { en: "full renovation", hu: "teljes körű felújítás" },
-            { en: "cosmetic work", hu: "esztétikai felújítás" },
-            { en: "converted barn", hu: "átalakított csűr" },
-            { en: "countryside", hu: "vidék" },
-            { en: "designer kitchen", hu: "dizájner konyha" },
-            { en: "home office", hu: "otthoni iroda" },
-            { en: "warehouse loft", hu: "raktár-lakás" },
-            { en: "high ceilings", hu: "nagy belmagasság" },
-            { en: "exposed brickwork", hu: "látszó téglafal" },
-            { en: "factory windows", hu: "ipari ablakok" },
-            { en: "open-plan space", hu: "egyterű" },
-            { en: "mezzanine flat", hu: "galériás lakás" },
-            { en: "double-height living area", hu: "dupla belmagasságú nappali" },
-            { en: "hospital-adjacent", hu: "kórház melletti" },
-            { en: "secure underground parking", hu: "biztonságos mélygarázs" },
-            { en: "residents-only gym", hu: "csak lakóknak fenntartott edzőterem" },
-            { en: "eco-flat", hu: "öko-lakás" },
-            { en: "EPC rating A", hu: "A energiaosztályú besorolás" },
-            { en: "solar panels", hu: "napelemek" },
-            { en: "triple-glazing", hu: "háromrétegű üvegezés" },
-            { en: "shared rooftop garden", hu: "közös tetőkert" },
-            { en: "sustainable build", hu: "fenntartható épület" },
-            { en: "chef's kitchen", hu: "séfkonyha" },
-            { en: "energy-star appliances", hu: "energiatakarékos gépek" },
-            { en: "Juliet balcony", hu: "francia erkély" },
-            { en: "secluded", hu: "félreeső" },
-            { en: "gated villa", hu: "őrzött villa" },
-            { en: "not overlooked", hu: "intim (nem látnak be)" },
-            { en: "grand entrance hall", hu: "hatalmas előcsarnok" },
-            { en: "formal dining room", hu: "díszétkező" },
-            { en: "indoor-outdoor pool", hu: "kültéri-beltéri medence" },
-            { en: "modern architecture", hu: "modern építészet" },
-            { en: "infinity pool", hu: "feszített víztükrű medence" },
-            { en: "prestigious neighbourhood", hu: "presztízs környék" },
-            { en: "starter flat", hu: "kezdő lakás" },
-            { en: "dated interior", hu: "korszerűtlen belső" },
-            { en: "structural issues", hu: "szerkezeti problémák" },
-            { en: "static caravan", hu: "lakókocsi" },
-            { en: "holiday park", hu: "üdülőpark" },
-            { en: "cookie-cutter design", hu: "tucat-dizájn" }
-        ];
-
-        // --- PART 2 DATABASE ---
-        const part2AdsDB = [
-            {
-                adTemplate: "This lovely <strong>{term1}</strong> is located in a <strong>{term2}</strong>, perfect for a family in the <strong>{term3}</strong>.",
-                terms: [
-                    { placeholder: "{term1}", hu: "4 hálószobás otthon", en: "4-bedroom home", distractors: ["furnished studio", "warehouse loft"] },
-                    { placeholder: "{term2}", hu: "csendes külváros", en: "quiet suburb", distractors: ["city penthouse", "high street"] },
-                    { placeholder: "{term3}", hu: "beiskolázási körzet", en: "catchment area", distractors: ["holiday park", "commuter belt"] }
-                ]
-            },
-            {
-                adTemplate: "A modern <strong>{term1}</strong> with a stunning <strong>{term2}</strong> and a <strong>{term3}</strong>.",
-                terms: [
-                    { placeholder: "{term1}", hu: "városi luxuslakás", en: "city penthouse", distractors: ["converted barn", "starter flat"] },
-                    { placeholder: "{term2}", hu: "privát tetőterasz", en: "private rooftop terrace", distractors: ["large, fenced-in garden", "shared rooftop garden"] },
-                    { placeholder: "{term3}", hu: "jakuzzi", en: "hot tub", distractors: ["structural issues", "solar panels"] }
-                ]
-            },
-            {
-                adTemplate: "Looking to downsize? This <strong>{term1}</strong> flat is <strong>{term2}</strong> and has a lovely <strong>{term3}</strong>.",
-                terms: [
-                    { placeholder: "{term1}", hu: "földszinti", en: "ground-floor", distractors: ["lakeside", "secluded"] },
-                    { placeholder: "{term2}", hu: "lépcsőmentes", en: "step-free", distractors: ["high ceilings", "internal stairs"] },
-                    { placeholder: "{term3}", hu: "privát belső udvar", en: "private patio", distractors: ["massive terrace", "infinity pool"] }
-                ]
-            },
-            {
-                adTemplate: "A cheap <strong>{term1}</strong> for a student <strong>{term2}</strong>. It's <strong>{term3}</strong> the main campus.",
-                terms: [
-                    { placeholder: "{term1}", hu: "bútorozott garzon", en: "furnished studio", distractors: ["gated villa", "country house"] },
-                    { placeholder: "{term2}", hu: "alacsony költségvetéssel", en: "on a budget", distractors: ["right on the lake", "high street"] },
-                    { placeholder: "{term3}", hu: "egyetemhez közeli", en: "near campus", distractors: ["hospital-adjacent", "prestigious neighbourhood"] }
-                ]
-            },
-            {
-                adTemplate: "This <strong>{term1}</strong> needs a <strong>{term2}</strong>, but it's perfect for an artist with its <strong>{term3}</strong>.",
-                terms: [
-                    { placeholder: "{term1}", hu: "raktár-lakás", en: "warehouse loft", distractors: ["static caravan", "eco-flat"] },
-                    { placeholder: "{term2}", hu: "teljes körű felújítás", en: "full renovation", distractors: ["minimalist design", "no work needed"] },
-                    { placeholder: "{term3}", hu: "nagy belmagasság", en: "high ceilings", distractors: ["small balcony", "compact size"] }
-                ]
-            },
-            {
-                adTemplate: "A perfect <strong>{term1}</strong> in the <strong>{term2}</strong>. It only needs <strong>{term3}</strong>.",
-                terms: [
-                    { placeholder: "{term1}", hu: "kezdő lakás", en: "starter flat", distractors: ["luxury_property", "entertainer's dream"] },
-                    { placeholder: "{term2}", hu: "agglomeráció", en: "commuter belt", distractors: ["countryside", "city_center"] },
-                    { placeholder: "{term3}", hu: "esztétikai felújítás", en: "cosmetic work", distractors: ["structural issues", "designer kitchen"] }
-                ]
-            },
-            {
-                adTemplate: "Live green in this <strong>{term1}</strong> with <strong>{term2}</strong> and <strong>{term3}</strong>.",
-                terms: [
-                    { placeholder: "{term1}", hu: "fenntartható épület", en: "sustainable build", distractors: ["converted barn", "dated interior"] },
-                    { placeholder: "{term2}", hu: "napelemek", en: "solar panels", distractors: ["exposed brickwork", "factory windows"] },
-                    { placeholder: "{term3}", hu: "háromrétegű üvegezés", en: "triple-glazing", distractors: ["Juliet balcony", "internal stairs"] }
-                ]
-            },
-            {
-                adTemplate: "A <strong>{term1}</strong> property that is <strong>{term2}</strong> and features a <strong>{term3}</strong>.",
-                terms: [
-                    { placeholder: "{term1}", hu: "őrzött villa", en: "gated villa", distractors: ["fixer-upper", "mezzanine flat"] },
-                    { placeholder: "{term2}", hu: "félreeső", en: "secluded", distractors: ["hospital-adjacent", "near campus"] },
-                    { placeholder: "{term3}", hu: "feszített víztükrű medence", en: "infinity pool", distractors: ["hot tub", "shared rooftop garden"] }
-                ]
-            },
-            {
-                adTemplate: "What a <strong>{term1}</strong>! It's right on the lake, <strong>{term2}</strong>, and has a wonderful <strong>{term3}</strong>.",
-                terms: [
-                    { placeholder: "{term1}", hu: "vidéki ház", en: "country house", distractors: ["city penthouse", "warehouse loft"] },
-                    { placeholder: "{term2}", hu: "horgászatra ideális", en: "ideal for fishing", distractors: ["on a budget", "5 minutes walk"] },
-                    { placeholder: "{term3}", hu: "amerikai konyha", en: "open-plan kitchen", distractors: ["formal dining room", "concierge"] }
-                ]
-            },
-            {
-                adTemplate: "For sale: <strong>{term1}</strong> with <strong>{term2}</strong>. Warning: has <strong>{term3}</strong>.",
-                terms: [
-                    { placeholder: "{term1}", hu: "felújítandó", en: "fixer-upper", distractors: ["ultra-modern", "recently refurbished"] },
-                    { placeholder: "{term2}", hu: "korszerűtlen belső", en: "dated interior", distractors: ["minimalist design", "modern architecture"] },
-                    { placeholder: "{term3}", hu: "szerkezeti problémák", en: "structural issues", distractors: ["no work needed", "EPC rating A"] }
-                ]
-            }
-        ];
-
-
-        // --- GAME STATE & DOM ELEMENTS ---
-        let currentFlashcardIndex = 0;
-        let flashcardLangIsEn = true;
-        let part1CorrectAnswers = [];
-        let part1FoundCount = 0;
-        let part2CurrentAd = null;
-        let part3Terms = [];
-        let part3SelectedHu = null;
-        let part3SelectedEn = null;
-        let part3InventoryTerms = [];
-        
-        // DOM Elements
-        let part0, part1, part2, part3;
-        let flashcard, flashcardFront, flashcardBack;
-        let btnFlashcardPrev, btnFlashcardNext, btnFlashcardToggle;
-        let btnStartOver1, btnStartOver2, btnStartOver3, btnCheckPart2;
-        let part1HungarianTerms, part1Options, part1FoundList;
-        let part2Ad, part2Feedback;
-        let part3Ad, part3Inventory;
-
-        // --- UTILITY FUNCTIONS ---
-        
-        /** Shuffles an array in place */
-        function shuffle(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
-            }
-        }
-
-        /** Gets N random unique items from an array */
-        function getRandomItems(arr, n) {
-            const shuffled = [...arr].sort(() => 0.5 - Math.random());
-            return shuffled.slice(0, n);
-        }
-
-        // --- TAB NAVIGATION ---
-        function showTab(partId, gameParts, tabButtons) {
-            // Hide all parts
-            gameParts.forEach(part => {
-                part.classList.add('hidden');
-            });
-            
-            // Deactivate all tab buttons
-            tabButtons.forEach(btn => {
-                btn.classList.remove('active');
-            });
-            
-            // Show the selected part
-            const tabToShow = document.getElementById(partId);
-            if (tabToShow) {
-                tabToShow.classList.remove('hidden');
-            }
-            
-            // Activate the selected tab button
-            const activeTabBtn = document.querySelector(`.tab-btn[data-tab="${partId}"]`);
-            if (activeTabBtn) {
-                activeTabBtn.classList.add('active');
-            }
-        }
-        
-        // --- PART 0: Flashcards ---
-        
-        function setupFlashcards() {
-            currentFlashcardIndex = 0;
-            flashcardLangIsEn = true;
-            shuffle(translationDB);
-            updateFlashcard();
-        }
-        
-        function updateFlashcard(flip = false) {
-            const card = translationDB[currentFlashcardIndex];
-            const cardEl = document.getElementById('flashcard');
-            
-            if (flip) {
-                cardEl.classList.toggle('is-flipped');
-            } else {
-                cardEl.classList.remove('is-flipped');
-            }
-            
-            if (flashcardLangIsEn) {
-                flashcardFront.textContent = card.en;
-                flashcardBack.textContent = card.hu;
-                btnFlashcardToggle.textContent = 'Show Hun-Eng';
-            } else {
-                flashcardFront.textContent = card.hu;
-                flashcardBack.textContent = card.en;
-                btnFlashcardToggle.textContent = 'Show Eng-Hun';
-            }
-        }
-
-
-        // --- PART 1: Find the 5 matching terms ---
-        
-        function setupPart1() {
-            part1FoundCount = 0;
-            part1CorrectAnswers = getRandomItems(translationDB, 5);
-            const correctEng = part1CorrectAnswers.map(item => item.en);
-            
-            // Get 5 wrong answers, ensuring they are not in the correct answers
-            let wrongAnswers = [];
-            while (wrongAnswers.length < 5) {
-                const randomItem = translationDB[Math.floor(Math.random() * translationDB.length)];
-                if (!correctEng.includes(randomItem.en)) {
-                    wrongAnswers.push(randomItem.en);
-                }
-            }
-            
-            // Populate Hungarian list
-            part1HungarianTerms.innerHTML = '';
-            part1CorrectAnswers.forEach(item => {
-                const li = document.createElement('li');
-                li.textContent = item.hu;
-                part1HungarianTerms.appendChild(li);
-            });
-            
-            // Populate English options
-            let options = [...correctEng, ...wrongAnswers];
-            shuffle(options);
-            part1Options.innerHTML = '';
-            options.forEach(enTerm => {
-                const btn = document.createElement('button');
-                btn.className = 'btn option-btn';
-                btn.textContent = enTerm;
-                btn.dataset.en = enTerm;
-                btn.addEventListener('click', handlePart1Click);
-                part1Options.appendChild(btn);
-            });
-            
-            part1FoundList.innerHTML = '<li>Click the English options to match...</li>';
-        }
-        
-        function handlePart1Click(e) {
-            const clickedBtn = e.target;
-            const enTerm = clickedBtn.dataset.en;
-            
-            // Clear placeholder text on first click
-            if (part1FoundCount === 0 && part1FoundList.firstChild.textContent.includes('Click')) {
-                part1FoundList.innerHTML = '';
-            }
-            
-            const correctMatch = part1CorrectAnswers.find(item => item.en === enTerm);
-            
-            if (correctMatch) {
-                // Correct
-                clickedBtn.classList.add('correct');
-                clickedBtn.disabled = true;
-                
-                // Add to found list
-                const li = document.createElement('li');
-                li.innerHTML = `${correctMatch.en} - <span class="hu-term">${correctMatch.hu}</span>`;
-                part1FoundList.appendChild(li);
-                
-                part1FoundCount++;
-                
-            } else {
-                // Wrong
-                clickedBtn.classList.add('wrong');
-                setTimeout(() => {
-                    clickedBtn.classList.remove('wrong');
-                }, 500);
-            }
-        }
-
-        // --- PART 2: Mixed-Language Ad ---
-        
-        function setupPart2() {
-            part2CurrentAd = part2AdsDB[Math.floor(Math.random() * part2AdsDB.length)];
-            let adHtml = part2CurrentAd.adTemplate;
-            
-            part2CurrentAd.terms.forEach((term, index) => {
-                let options = [term.en, ...term.distractors];
-                shuffle(options);
-                
-                let selectHtml = `<select class="term-select" data-index="${index}" data-answer="${term.en}">`;
-                selectHtml += `<option value="">-- ${term.hu} --</option>`;
-                options.forEach(opt => {
-                    selectHtml += `<option value="${opt}">${opt}</option>`;
-                });
-                selectHtml += `</select>`;
-                
-                adHtml = adHtml.replace(term.placeholder, selectHtml);
-            });
-            
-            part2Ad.innerHTML = adHtml;
-            part2Feedback.innerHTML = '';
-            part2Feedback.classList.add('hidden');
-            btnCheckPart2.classList.remove('hidden');
-        }
-        
-        function checkPart2() {
-            let correctCount = 0;
-            const selects = part2Ad.querySelectorAll('.term-select');
-            
-            selects.forEach(select => {
-                const selectedValue = select.value;
-                const correctAnswer = select.dataset.answer;
-                
-                if (selectedValue === correctAnswer) {
-                    select.classList.remove('wrong');
-                    select.classList.add('correct');
-                    select.disabled = true; // Lock correct answers
-                    correctCount++;
-                } else {
-                    select.classList.remove('correct');
-                    select.classList.add('wrong');
-                    select.disabled = false; // Allow re-try
-                }
-            });
-            
-            part2Feedback.classList.remove('hidden');
-            if (correctCount === part2CurrentAd.terms.length) {
-                part2Feedback.textContent = 'Perfect! You got all of them correct!';
-                part2Feedback.className = 'success';
-                btnCheckPart2.classList.add('hidden');
-            } else {
-                part2Feedback.textContent = `You got ${correctCount} out of ${part2CurrentAd.terms.length} correct. Keep trying on the red ones!`;
-                part2Feedback.className = 'fail';
-            }
-        }
-
-        // --- PART 3: Find and Replace ---
-
-        function setupPart3() {
-            part3SelectedHu = null;
-            part3SelectedEn = null;
-            
-            // Get a random ad from Part 2's DB
-            const randomAd = part2AdsDB[Math.floor(Math.random() * part2AdsDB.length)];
-            let adHtml = randomAd.adTemplate;
-            part3Terms = randomAd.terms; // This is an array of objects: { en, hu, placeholder, distractors }
-            
-            // *** THIS LOOP WAS THE MISSING FIX ***
-            // Build the ad, replacing placeholders with <span>s
-            part3Terms.forEach(term => {
-                const span = `<span class="hu-term-replace" data-answer="${term.en}" data-hu="${term.hu}">${term.hu}</span>`;
-                adHtml = adHtml.replace(term.placeholder, span); // Replaces {term1} with the span
-            });
-            
-            part3Ad.innerHTML = adHtml;
-            
-            // Populate inventory with 20 items (the correct answers + distractors)
-            let correctEng = part3Terms.map(item => item.en);
-            let distractors = [];
-            let distractorLength = 20 - correctEng.length;
-            if (distractorLength < 0) distractorLength = 0; // Ensure we don't have a negative length
-
-            while (distractors.length < distractorLength) {
-                // Find a distractor that isn't one of the correct answers
-                const randomItem = translationDB[Math.floor(Math.random() * translationDB.length)];
-                if (!correctEng.includes(randomItem.en)) {
-                    distractors.push(randomItem.en);
-                }
-            }
-            
-            part3InventoryTerms = [...correctEng, ...distractors];
-            shuffle(part3InventoryTerms);
-            
-            part3Inventory.innerHTML = '';
-            part3InventoryTerms.forEach(enTerm => {
-                const btn = document.createElement('button');
-                btn.className = 'btn inventory-btn';
-                btn.textContent = enTerm;
-                btn.dataset.en = enTerm;
-                btn.addEventListener('click', handlePart3EnClick);
-                part3Inventory.appendChild(btn);
-            });
-            
-            // Add click listeners to Hungarian terms
-            part3Ad.querySelectorAll('.hu-term-replace').forEach(span => {
-                span.addEventListener('click', handlePart3HuClick);
-            });
-        }
-        
-        function handlePart3HuClick(e) {
-            const clickedSpan = e.target;
-            if (clickedSpan.classList.contains('correct')) return; // Already solved
-            
-            // Deselect old
-            if (part3SelectedHu) {
-                part3SelectedHu.classList.remove('selected');
-            }
-            
-            // Select new
-            part3SelectedHu = clickedSpan;
-            part3SelectedHu.classList.add('selected');
-            
-            checkPart3Match();
-        }
-        
-        function handlePart3EnClick(e) {
-            const clickedBtn = e.target;
-            if (clickedBtn.classList.contains('correct')) return; // Already used
-            
-             // Deselect old
-            if (part3SelectedEn) {
-                part3SelectedEn.classList.remove('selected');
-            }
-            
-            // Select new
-            part3SelectedEn = clickedBtn;
-            part3SelectedEn.classList.add('selected');
-            
-            checkPart3Match();
-        }
-        
-        function checkPart3Match() {
-            if (!part3SelectedHu || !part3SelectedEn) {
-                return; // Need both to be selected
-            }
-            
-            const huAnswer = part3SelectedHu.dataset.answer;
-            const enAnswer = part3SelectedEn.dataset.en;
-            
-            if (huAnswer === enAnswer) {
-                // Correct match
-                part3SelectedHu.textContent = enAnswer;
-                part3SelectedHu.classList.add('correct');
-                part3SelectedHu.classList.remove('selected');
-                part3SelectedEn.classList.add('correct');
-                part3SelectedEn.classList.remove('selected');
-                part3SelectedEn.disabled = true;
-            } else {
-                // Wrong match
-                part3SelectedHu.classList.add('wrong'); // Use .wrong style
-                part3SelectedEn.classList.add('wrong'); // Use .wrong style
-                
-                // Add a small shake animation
-                if (part3SelectedHu) part3SelectedHu.style.animation = 'shake 0.5s';
-                if (part3SelectedEn) part3SelectedEn.style.animation = 'shake 0.5s';
-                
-                setTimeout(() => {
-                   if(part3SelectedHu) {
-                       part3SelectedHu.classList.remove('wrong');
-                       part3SelectedHu.style.animation = '';
-                    }
-                   if(part3SelectedEn) {
-                       part3SelectedEn.classList.remove('wrong');
-                       part3SelectedEn.style.animation = '';
-                    }
-                }, 500);
-            }
-            
-            // Reset selection
-            if(part3SelectedHu) part3SelectedHu.classList.remove('selected');
-            part3SelectedHu = null;
-            part3SelectedEn = null;
-        }
-
-
-        // --- GAME FLOW ---
-        
-        function init() {
-            // Get DOM elements for tabs and parts
-            part0 = document.getElementById('part0');
-            part1 = document.getElementById('part1');
-            part2 = document.getElementById('part2');
-            part3 = document.getElementById('part3');
-            
-            // Flashcard elements
-            flashcard = document.getElementById('flashcard');
-            flashcardFront = document.getElementById('flashcard-front');
-            flashcardBack = document.getElementById('flashcard-back');
-            btnFlashcardPrev = document.getElementById('btn-flashcard-prev');
-            btnFlashcardNext = document.getElementById('btn-flashcard-next');
-            btnFlashcardToggle = document.getElementById('btn-flashcard-toggle');
-            
-            // Start Over Buttons
-            btnStartOver1 = document.getElementById('btn-start-over-1');
-            btnStartOver2 = document.getElementById('btn-start-over-2');
-            btnStartOver3 = document.getElementById('btn-start-over-3');
-            
-            // Part 1 elements
-            part1HungarianTerms = document.getElementById('part1-hungarian-terms');
-            part1Options = document.getElementById('part1-options');
-            part1FoundList = document.getElementById('part1-found-list');
-            
-            // Part 2 elements
-            part2Ad = document.getElementById('part2-ad');
-            part2Feedback = document.getElementById('part2-feedback');
-            btnCheckPart2 = document.getElementById('btn-check-part2');
-            
-            // Part 3 elements
-            part3Ad = document.getElementById('part3-ad');
-            part3Inventory = document.getElementById('part3-inventory');
-            
-            // Add listeners
-            btnFlashcardPrev.addEventListener('click', () => {
-                currentFlashcardIndex = (currentFlashcardIndex - 1 + translationDB.length) % translationDB.length;
-                updateFlashcard();
-            });
-            btnFlashcardNext.addEventListener('click', () => {
-                currentFlashcardIndex = (currentFlashcardIndex + 1) % translationDB.length;
-                updateFlashcard();
-            });
-            btnFlashcardToggle.addEventListener('click', () => {
-                flashcardLangIsEn = !flashcardLangIsEn;
-                updateFlashcard();
-            });
-            flashcard.addEventListener('click', () => {
-                updateFlashcard(true); // true to flip
-            });
-            
-            btnStartOver1.addEventListener('click', setupPart1);
-            btnStartOver2.addEventListener('click', setupPart2);
-            btnStartOver3.addEventListener('click', setupPart3);
-            btnCheckPart2.addEventListener('click', checkPart2);
-            
-            let tabButtons = document.querySelectorAll('.tab-btn');
-            let gameParts = document.querySelectorAll('.game-part');
-            
-            // Add tab listeners
-            tabButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    showTab(btn.dataset.tab, gameParts, tabButtons);
-                });
-            });
-            
-            // Start Game
-            setupFlashcards();
-            setupPart1();
-            setupPart2();
-            setupPart3();
-            showTab('part0', gameParts, tabButtons); // Show flashcards first
-        }
-
-        // Add the main event listener to start the game
-        document.addEventListener('DOMContentLoaded', init);
-
-    </script>
 </body>
 </html>
